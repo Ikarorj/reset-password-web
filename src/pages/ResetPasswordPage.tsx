@@ -9,10 +9,12 @@ export default function ResetPasswordPage() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  if (loading) return <p>Verificando link...</p>;
+  if (loading) {
+    return <p className="status">Verificando link...</p>;
+  }
 
   if (invalid) {
-    return <p>Link inválido ou expirado. Solicite um novo.</p>;
+    return <p className="status error">Link inválido ou expirado.</p>;
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -40,30 +42,49 @@ export default function ResetPasswordPage() {
   }
 
   if (success) {
-    return <p>Senha redefinida com sucesso. Volte ao app.</p>;
+    return (
+      <main className="page">
+        <div className="card">
+          <p className="status success">
+            Senha redefinida com sucesso.  
+            Volte para o aplicativo.
+          </p>
+        </div>
+      </main>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Redefinir senha</h1>
+    <main className="page">
+      <form className="card" onSubmit={handleSubmit}>
+        <h1>Redefinir senha</h1>
 
-      <input
-        type="password"
-        placeholder="Nova senha"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+        <div className="field">
+          <label htmlFor="password">Nova senha</label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
 
-      <input
-        type="password"
-        placeholder="Confirmar senha"
-        value={confirm}
-        onChange={(e) => setConfirm(e.target.value)}
-      />
+        <div className="field">
+          <label htmlFor="confirm">Confirmar senha</label>
+          <input
+            id="confirm"
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            required
+          />
+        </div>
 
-      {error && <p>{error}</p>}
+        {error && <p className="error-text">{error}</p>}
 
-      <button type="submit">Salvar nova senha</button>
-    </form>
+        <button type="submit">Salvar nova senha</button>
+      </form>
+    </main>
   );
 }
